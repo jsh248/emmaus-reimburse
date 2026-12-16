@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <title>2026 Emmaus Receipt Drop-Off &amp; Review</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --teal: #0f766e;
+      --success: #137333;
+      --success-bg: #e6f4ea;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --danger: #c5221f;
+      --danger-bg: #fce8e6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5f6368;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .topbar .sub { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+    .lock-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .howto-box {
+      background: #f8fbff;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="search"] {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,115,232,0.16);
+    }
+    input[readonly] { background: #f8fafc; color: #4b5563; }
+
+    .search-row { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+    .clear-btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+    }
+
+    /* Directory Rows */
+    .dir-section { margin-top: 20px; }
+    .dir-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 8px;
+    }
+    .dir-sec-title { font-size: 16px; font-weight: 700; color: #111827; }
+    .dir-sec-sub { font-size: 12px; color: var(--muted); }
+    .dir-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eef2f6;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .dir-row:nth-child(even) { background: #f9fafb; }
+    .dir-code {
+      background: #eef3fd;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .dir-label { flex: 1; font-size: 14px; color: #1f2937; text-decoration: none; line-height: 1.35; }
+    .drop-pill {
+      display: inline-block;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Review Mode */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+    .step-node {
+      text-align: center;
+      font-size: 11px;
+      padding: 7px 4px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .step-node.done { background: var(--success-bg); color: var(--success); }
+    .step-node.active { background: #dbeafe; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+
+    .preview-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #0f172a; }
+    .preview-img { display: block; width: 100%; max-height: 320px; object-fit: contain; cursor: zoom-in; }
+    .preview-img.zoomed { max-height: none; cursor: zoom-out; }
+    .pdf-box { padding: 22px 14px; text-align: center; color: #f8fafc; font-size: 14px; }
+
+    .picker-trigger {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 15px;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .picker-trigger .placeholder { color: #94a3b8; }
+    .code-chip {
+      background: #e8f0fe;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .banner { border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-top: 10px; }
+    .banner-info { background: #eef6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .banner-ok { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .banner-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .banner-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-confirm-all { background: var(--teal); color: #fff; }
+    .btn-secondary { background: #f1f5f9; color: #1f2937; border: 1px solid #cbd5e1; font-weight: 600; }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(26,115,232,0.25);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    .btn .spinner { border-color: rgba(255,255,255,0.35); border-top-color: #fff; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Multi-Receipt Batch Switcher */
+    .batch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .batch-nav { display: flex; gap: 6px; }
+    .nav-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .batch-pills { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .batch-pill {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .batch-pill.active { border-color: var(--primary); background: #e8f0fe; color: var(--primary-dark); }
+    .batch-pill.confirmed { border-color: #86efac; background: var(--success-bg); color: var(--success); }
+    .batch-pill.confirmed.active { border-color: var(--success); box-shadow: 0 0 0 2px rgba(19,115,51,0.18); }
+
+    /* Budget Search Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      height: 85vh;
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 16px; height: 78vh; }
+    }
+    .modal-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+    .modal-head-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-head-top h2 { margin: 0; font-size: 16px; }
+    .close-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .modal-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 10px 24px; }
+    .cat-group-hdr { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding: 10px 8px 4px; }
+    .cat-item {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid transparent;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 11px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .cat-item.selected { background: #eef6ff; border-color: #bfdbfe; }
+    .cat-top-star { font-size: 11px; color: #b06000; background: #fef7e0; padding: 2px 6px; border-radius: 999px; font-weight: 700; margin-left: auto; flex-shrink: 0; }
+
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 12px; }
+    .footer-note a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>2026 Emmaus Reimbursements</h1>
+        <div class="sub" id="topbar-sub">Google Drive Receipt Drop-Off &amp; Private Review</div>
+      </div>
+      <span class="lock-badge">&#128274; Private</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="global-err" class="banner banner-err hidden" style="margin-bottom:14px;"></div>
+
+    <!-- VIEW 1: SEARCHABLE GOOGLE DRIVE DROP-OFF DIRECTORY -->
+    <div id="view-directory" class="hidden">
+      <div class="card">
+        <div class="howto-box">
+          <strong>How to submit a receipt in 3 easy steps:</strong><br>
+          1. Search below and tap <strong>Drop</strong> next to the matching budget code.<br>
+          2. Upload your receipt photo or PDF into that Google Drive folder.<br>
+          3. Within ~5 minutes, we automatically move your receipt into a <strong>private Finance folder</strong>, read it with AI, and email you — just reply <strong>"Looks good"</strong> or open your private review link to edit.<br>
+          <span id="dir-fallback-links" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+
+        <div class="search-row">
+          <input id="dir-search" type="search" placeholder="Search budget code (e.g. 300302) or ministry..." autocomplete="off">
+          <button id="dir-clear" type="button" class="clear-btn hidden">Clear</button>
+        </div>
+        <div id="dir-search-status" style="margin-top:6px;font-size:12px;color:var(--muted);"></div>
+
+        <div id="dir-loading" style="display:flex;align-items:center;gap:10px;padding:18px 4px;">
+          <div class="spinner"></div>
+          <div>Loading budget code folders...</div>
+        </div>
+        <div id="dir-sections"></div>
+        <div id="dir-no-results" class="banner banner-warn hidden">
+          No matching budget code found. Try another keyword or email your receipt to <a href="mailto:reimbursements@emmausnj.com">reimbursements@emmausnj.com</a>.
+        </div>
+        <div id="dir-synced-at" style="margin-top:16px;font-size:11px;color:#94a3b8;text-align:center;"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: PRIVATE TOKENIZED SINGLE & MULTI-RECEIPT SELF-REVIEW -->
+    <div id="view-review" class="hidden">
+      <div id="review-loading" class="card" style="display:flex;align-items:center;gap:12px;padding:20px;">
+        <div class="spinner"></div>
+        <div>Loading your private receipt...</div>
+      </div>
+
+      <div id="review-content" class="hidden">
+        <!-- Multi-Receipt Batch Bar -->
+        <div id="batch-bar" class="card hidden" style="padding:13px 14px;">
+          <div class="batch-head">
+            <div>
+              <div id="batch-counter" style="font-size:15px;font-weight:700;">Receipt 1 of 1</div>
+              <div id="batch-sub" style="font-size:12px;color:var(--muted);"></div>
+            </div>
+            <div class="batch-nav">
+              <button id="btn-batch-prev" type="button" class="nav-btn">&lsaquo; Prev</button>
+              <button id="btn-batch-next" type="button" class="nav-btn">Next &rsaquo;</button>
+            </div>
+          </div>
+          <div id="batch-pills" class="batch-pills"></div>
+          <div id="batch-all-done" class="banner banner-ok hidden" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="rev-title">Receipt #—</span>
+            <span id="rev-stage-badge" style="font-size:12px;padding:4px 9px;border-radius:999px;background:#e8f0fe;color:var(--primary-dark);font-weight:700;"></span>
+          </div>
+          <div class="stepper" id="rev-stepper">
+            <div class="step-node">1. Your Review</div>
+            <div class="step-node">2. Finance</div>
+            <div class="step-node">3. Ready</div>
+            <div class="step-node">4. Paid</div>
+          </div>
+          <div id="rev-locked-banner" class="banner banner-ok hidden" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Your Receipt</span>
+            <span style="font-size:12px;color:var(--muted);font-weight:400;">Tap photo to zoom</span>
+          </div>
+          <div id="rev-preview-loading" style="display:flex;align-items:center;gap:10px;padding:18px 8px;" class="hidden">
+            <div class="spinner"></div>
+            <div style="font-size:14px;color:var(--muted);">Loading receipt photo...</div>
+          </div>
+          <div id="rev-preview-wrap" class="preview-wrap hidden">
+            <img id="rev-preview-img" class="preview-img hidden" alt="Your receipt">
+            <div id="rev-preview-pdf" class="pdf-box hidden">
+              <div style="font-size:28px;">&#128196;</div>
+              <div id="rev-pdf-name" style="margin:6px 0 10px;font-weight:600;"></div>
+              <a id="rev-pdf-download" href="#" download style="color:#93c5fd;font-weight:700;text-decoration:underline;">Open / Download PDF</a>
+            </div>
+          </div>
+          <div id="rev-preview-note" class="banner banner-info hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Verify &amp; Edit Details</span></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="r-date">Receipt Date</label>
+              <input id="r-date" type="date">
+            </div>
+            <div class="field">
+              <label for="r-amount">Amount ($)</label>
+              <input id="r-amount" type="number" inputmode="decimal" step="0.01" min="0.01">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="r-vendor">Store / Vendor</label>
+            <input id="r-vendor" type="text">
+          </div>
+
+          <div class="field">
+            <label>Budget Category</label>
+            <button id="btn-rev-pick-budget" type="button" class="picker-trigger">
+              <span id="r-budget-display" class="placeholder">Select budget category...</span>
+              <span>&#9662;</span>
+            </button>
+            <input id="r-budget-code" type="hidden">
+            <input id="r-budget-label" type="hidden">
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="r-requester">Requester Name</label>
+              <input id="r-requester" type="text">
+            </div>
+            <div class="field">
+              <label for="r-payable">Payable To (Zelle Name)</label>
+              <input id="r-payable" type="text">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="r-zelle">Zelle Info</label>
+            <div id="r-zelle-mask-note" class="banner banner-ok hidden" style="margin-top:0;margin-bottom:8px;"></div>
+            <input id="r-zelle" type="text" placeholder="Leave blank to keep existing, or enter phone/email">
+          </div>
+
+          <div id="r-note-wrap" class="field">
+            <label for="r-note">Note for Finance (optional)</label>
+            <input id="r-note" type="text" placeholder="e.g. Partial reimbursement only">
+          </div>
+
+          <div id="rev-actions" class="btn-stack">
+            <button id="btn-rev-confirm" type="button" class="btn btn-success">&#10003; Looks Good — Send to Finance</button>
+            <button id="btn-rev-confirm-all" type="button" class="btn btn-confirm-all hidden">&#10003;&#10003; Confirm All Remaining</button>
+            <button id="btn-rev-draft" type="button" class="btn btn-secondary">Save Edits (Stay in Review)</button>
+          </div>
+          <div id="rev-back-dir-wrap" class="btn-stack hidden">
+            <button id="btn-back-directory" type="button" class="btn btn-primary">Drop Another Receipt (Budget Directory)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Questions? Email <a href="mailto:reimbursements@emmausnj.com">reimbursements@emmausnj.com</a>
+    </div>
+  </div>
+
+  <!-- Searchable Budget Code Modal -->
+  <div id="budget-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-head-top">
+          <h2>Select Budget Category</h2>
+          <button id="btn-close-modal" type="button" class="close-btn">Done</button>
+        </div>
+        <input id="modal-search" type="search" placeholder="Search code (e.g. 300302) or ministry/category...">
+      </div>
+      <div id="modal-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION (zero secrets — points to your public Apps Script JSON API)
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzsoiOWMGHI1f8orhYA7P-c19kEEwTuJF8_vrjU_8MImnp0LTxr_CA-ZTTEFaBIPwYZdQ/exec';
+    const REIMB_EMAIL = 'reimbursements@emmausnj.com';
+
+    const state = {
+      dirData: null,
+      reviewItems: [],
+      curIdx: 0,
+      editsByToken: {},
+      previewInFlight: {},
+      budgetCodes: []
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showGlobalError(msg) {
+      const el = $('global-err');
+      if (!msg) { el.classList.add('hidden'); el.textContent = ''; }
+      else { el.textContent = msg; el.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    }
+
+    function showView(id) {
+      $('view-directory').classList.toggle('hidden', id !== 'view-directory');
+      $('view-review').classList.toggle('hidden', id !== 'view-review');
+      showGlobalError('');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function getCurrentItem() {
+      return state.reviewItems[state.curIdx] || null;
+    }
+
+    // -------------------------------------------------------------------------
+    // Cookie-Free Fetch Helpers (credentials: 'omit' fixes Android multi-account!)
+    // -------------------------------------------------------------------------
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const resp = await fetch(`${API_URL}?${qs}`, {
+        method: 'GET',
+        credentials: 'omit',
+        redirect: 'follow'
+      });
+      if (!resp.ok) throw new Error(`Server returned HTTP ${resp.status}`);
+      const text = await resp.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Backend did not return JSON — please make sure DriveDropoffAndReviewApp.gs was redeployed with New version.');
+      }
+    }
+
+    async function apiPost(payload) {
+      // text/plain avoids CORS OPTIONS preflight (which Apps Script does not support)
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error(`Server returned HTTP ${resp.status}`);
+      const text = await resp.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Could not parse server response — please try again.');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Directory Mode
+    // -------------------------------------------------------------------------
+    async function openDirectoryMode(forceRefresh) {
+      $('topbar-sub').textContent = 'Drop your receipt into the matching Google Drive folder';
+      showView('view-directory');
+      if (state.dirData && !forceRefresh) {
+        renderDirectory(state.dirData);
+        return;
+      }
+      $('dir-loading').classList.remove('hidden');
+      try {
+        const params = { api: 'directory' };
+        if (forceRefresh) params.refresh = '1';
+        const data = await apiGet(params);
+        $('dir-loading').classList.add('hidden');
+        if (!data || data.ok === false) {
+          showGlobalError((data && data.error) || 'Could not load budget folders.');
+          return;
+        }
+        state.dirData = data;
+        renderDirectory(data);
+      } catch (err) {
+        $('dir-loading').classList.add('hidden');
+        showGlobalError(err.message || 'Could not load Google Drive budget folders.');
+      }
+    }
+
+    function renderDirectory(data) {
+      $('dir-fallback-links').innerHTML =
+        `Not sure which code? Browse the <a href="${escapeHtml(data.rootUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">main Drive folder</a> or email <a href="mailto:${escapeHtml(REIMB_EMAIL)}" style="color:var(--primary);">${escapeHtml(REIMB_EMAIL)}</a>.`;
+
+      const defs = [
+        { key: 'top', color: '#1a73e8' },
+        { key: 'other', color: '#0f766e' },
+        { key: 'rare', color: '#64748b' }
+      ];
+      let html = '';
+      defs.forEach(def => {
+        const sec = data.sections && data.sections[def.key];
+        if (!sec || (!sec.items.length && !sec.folderUrl)) return;
+        const rowsHtml = sec.items.map(item => {
+          const hay = escapeHtml(`${item.code} ${item.label}`.toLowerCase());
+          const badge = item.code ? `<span class="dir-code">${escapeHtml(item.code)}</span>` : '';
+          return `<div class="dir-row" data-search="${hay}">${badge}<a class="dir-label" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)}</a><a class="drop-pill" style="background:${def.color}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Drop</a></div>`;
+        }).join('');
+        const openFolderLink = sec.folderUrl
+          ? `<a href="${escapeHtml(sec.folderUrl)}" target="_blank" rel="noopener noreferrer" style="color:${def.color};font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">Open Folder &rarr;</a>`
+          : '';
+        html += `
+          <div class="dir-section" data-sec="${def.key}">
+            <div class="dir-sec-head" style="border-bottom-color:${def.color}">
+              <div>
+                <div class="dir-sec-title">${escapeHtml(sec.title)} (<span class="sec-cnt">${sec.items.length}</span>)</div>
+                <div class="dir-sec-sub">${escapeHtml(sec.subtitle)}</div>
+              </div>
+              ${openFolderLink}
+            </div>
+            <div>${rowsHtml}</div>
+          </div>`;
+      });
+
+      $('dir-sections').innerHTML = html;
+      $('dir-synced-at').textContent = `Directory synced: ${data.scannedAt || ''} • ${(data.counts && data.counts.total) || 0} budget code folders`;
+    }
+
+    function filterDirectory() {
+      const q = ($('dir-search').value || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/) : [];
+      $('dir-clear').classList.toggle('hidden', !q);
+
+      const allRows = document.querySelectorAll('#dir-sections .dir-row');
+      let totalVisible = 0;
+      document.querySelectorAll('#dir-sections .dir-section').forEach(secEl => {
+        let secVis = 0;
+        secEl.querySelectorAll('.dir-row').forEach(rowEl => {
+          const hay = rowEl.getAttribute('data-search') || '';
+          const match = terms.every(t => hay.indexOf(t) !== -1);
+          rowEl.classList.toggle('hidden', !match);
+          if (match) secVis++;
+        });
+        const cntEl = secEl.querySelector('.sec-cnt');
+        if (cntEl) cntEl.textContent = String(secVis);
+        secEl.classList.toggle('hidden', secVis === 0);
+        totalVisible += secVis;
+      });
+
+      $('dir-search-status').textContent = q ? `Showing ${totalVisible} of ${allRows.length} budget code folders` : '';
+      $('dir-no-results').classList.toggle('hidden', !q || totalVisible > 0);
+    }
+
+    // -------------------------------------------------------------------------
+    // Private Review Mode (?review=<TOK> or ?reviews=<TOK1>,<TOK2>,...)
+    // -------------------------------------------------------------------------
+    async function openReviewMode(tokens) {
+      $('topbar-sub').textContent = tokens.length > 1
+        ? `Private batch review (${tokens.length} receipts)`
+        : 'Private receipt self-review';
+      showView('view-review');
+      $('review-loading').classList.remove('hidden');
+      $('review-content').classList.add('hidden');
+
+      try {
+        const res = await apiGet({ api: 'batch', tokens: tokens.join(',') });
+        $('review-loading').classList.add('hidden');
+        if (!res || !res.ok || !Array.isArray(res.items) || res.items.length === 0) {
+          showGlobalError((res && res.error) || 'Could not load this review link.');
+          return;
+        }
+        state.reviewItems = res.items;
+        state.budgetCodes = Array.isArray(res.budgetCodes) ? res.budgetCodes : [];
+        state.editsByToken = {};
+        state.previewInFlight = {};
+
+        const firstEditableIdx = res.items.findIndex(it => it.canEdit);
+        state.curIdx = firstEditableIdx !== -1 ? firstEditableIdx : 0;
+
+        renderActiveReviewItem();
+        $('review-content').classList.remove('hidden');
+        prefetchAdjacentPreview();
+      } catch (err) {
+        $('review-loading').classList.add('hidden');
+        showGlobalError(err.message || 'Could not load receipt details.');
+      }
+    }
+
+    function captureCurrentFormEdits() {
+      const cur = getCurrentItem();
+      if (!cur || !cur.canEdit) return;
+      state.editsByToken[cur.token] = {
+        receiptDate: ($('r-date').value || '').trim(),
+        amount: $('r-amount').value,
+        vendor: ($('r-vendor').value || '').trim(),
+        budgetCode: ($('r-budget-code').value || '').trim(),
+        budgetLabel: ($('r-budget-label').value || '').trim(),
+        requester: ($('r-requester').value || '').trim(),
+        payableTo: ($('r-payable').value || '').trim(),
+        newZelleInfo: ($('r-zelle').value || '').trim(),
+        userNote: ($('r-note').value || '').trim()
+      };
+    }
+
+    function getEffectivePayloadForItem(item) {
+      const ed = state.editsByToken[item.token] || {};
+      return {
+        token: item.token,
+        receiptDate: ed.receiptDate !== undefined ? ed.receiptDate : (item.receiptDate || ''),
+        amount: Number(ed.amount !== undefined ? ed.amount : item.amount),
+        vendor: ed.vendor !== undefined ? ed.vendor : (item.vendor || ''),
+        budgetCode: ed.budgetCode !== undefined ? ed.budgetCode : (item.budgetCode || ''),
+        budgetLabel: ed.budgetLabel !== undefined ? ed.budgetLabel : (item.budgetCategory || ''),
+        requester: ed.requester !== undefined ? ed.requester : (item.requester || ''),
+        payableTo: ed.payableTo !== undefined ? ed.payableTo : (item.payableTo || ''),
+        newZelleInfo: ed.newZelleInfo !== undefined ? ed.newZelleInfo : '',
+        userNote: ed.userNote !== undefined ? ed.userNote : ''
+      };
+    }
+
+    function switchReviewIndex(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= state.reviewItems.length) return;
+      captureCurrentFormEdits();
+      state.curIdx = nextIdx;
+      showGlobalError('');
+      renderActiveReviewItem();
+      prefetchAdjacentPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function ensurePreviewLoaded(item) {
+      if (!item || item.previewLoaded || state.previewInFlight[item.token]) return;
+      state.previewInFlight[item.token] = true;
+      try {
+        const res = await apiGet({ api: 'preview', token: item.token });
+        item.previewLoaded = true;
+        if (res && res.ok) {
+          item.previewDataUrl = res.previewDataUrl || '';
+          item.previewMime = res.previewMime || '';
+          item.previewFileName = res.previewFileName || '';
+          item.previewUnavailableReason = res.previewUnavailableReason || '';
+        } else {
+          item.previewUnavailableReason = 'Could not load receipt preview.';
+        }
+      } catch (e) {
+        item.previewLoaded = true;
+        item.previewUnavailableReason = 'Could not load receipt preview.';
+      } finally {
+        delete state.previewInFlight[item.token];
+        if (getCurrentItem() && getCurrentItem().token === item.token) {
+          renderPreviewSection(item);
+        }
+      }
+    }
+
+    function prefetchAdjacentPreview() {
+      const next = state.reviewItems[state.curIdx + 1];
+      if (next && !next.previewLoaded) ensurePreviewLoaded(next);
+    }
+
+    function renderBatchBar() {
+      const items = state.reviewItems;
+      const bar = $('batch-bar');
+      if (items.length <= 1) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const remaining = items.filter(it => it.canEdit).length;
+      const totalAmt = items.reduce((s, it) => s + (Number(it.amount) || 0), 0);
+
+      $('batch-counter').textContent = `Receipt ${state.curIdx + 1} of ${items.length}`;
+      $('batch-sub').textContent = remaining > 0
+        ? `${remaining} left to confirm • $${totalAmt.toFixed(2)} batch total`
+        : `All ${items.length} confirmed! • $${totalAmt.toFixed(2)} total`;
+      $('btn-batch-prev').disabled = state.curIdx <= 0;
+      $('btn-batch-next').disabled = state.curIdx >= items.length - 1;
+
+      const pillsEl = $('batch-pills');
+      pillsEl.innerHTML = items.map((it, idx) => {
+        const cls = ['batch-pill'];
+        if (idx === state.curIdx) cls.push('active');
+        if (!it.canEdit) cls.push('confirmed');
+        const check = !it.canEdit ? '&#10003; ' : '';
+        const shortVendor = (it.vendor || 'Receipt').slice(0, 16);
+        return `<button type="button" class="${cls.join(' ')}" data-idx="${idx}">${check}#${escapeHtml(it.expenseNumber)} ${escapeHtml(shortVendor)} ($${Number(it.amount || 0).toFixed(2)})</button>`;
+      }).join('');
+
+      pillsEl.querySelectorAll('.batch-pill').forEach(btn => {
+        btn.addEventListener('click', () => switchReviewIndex(Number(btn.dataset.idx)));
+      });
+      const activePill = pillsEl.querySelector('.batch-pill.active');
+      if (activePill && activePill.scrollIntoView) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      const doneBanner = $('batch-all-done');
+      if (remaining === 0) {
+        doneBanner.classList.remove('hidden');
+        doneBanner.innerHTML = `<strong>&#10003; All ${items.length} receipts sent to Finance!</strong> You'll receive an email automatically when payment is made.`;
+      } else {
+        doneBanner.classList.add('hidden');
+      }
+    }
+
+    function renderPreviewSection(d) {
+      const pLoad = $('rev-preview-loading');
+      const pWrap = $('rev-preview-wrap');
+      const pImg = $('rev-preview-img');
+      const pPdf = $('rev-preview-pdf');
+      const pNote = $('rev-preview-note');
+      pLoad.classList.add('hidden'); pWrap.classList.add('hidden'); pImg.classList.add('hidden'); pPdf.classList.add('hidden'); pNote.classList.add('hidden');
+
+      if (!d.previewLoaded) {
+        pLoad.classList.remove('hidden');
+        ensurePreviewLoaded(d);
+        return;
+      }
+      if (d.previewDataUrl) {
+        pWrap.classList.remove('hidden');
+        if ((d.previewMime || '').toLowerCase().indexOf('pdf') !== -1) {
+          pPdf.classList.remove('hidden');
+          $('rev-pdf-name').textContent = d.previewFileName || 'Receipt.pdf';
+          $('rev-pdf-download').href = d.previewDataUrl;
+          $('rev-pdf-download').download = d.previewFileName || 'receipt.pdf';
+        } else {
+          pImg.src = d.previewDataUrl;
+          pImg.classList.remove('hidden', 'zoomed');
+        }
+      } else if (d.previewUnavailableReason) {
+        pNote.textContent = d.previewUnavailableReason;
+        pNote.classList.remove('hidden');
+      }
+    }
+
+    function setSelectedBudget(code, label) {
+      $('r-budget-code').value = code || '';
+      $('r-budget-label').value = label || '';
+      const disp = $('r-budget-display');
+      if (label || code) {
+        disp.classList.remove('placeholder');
+        const cleanText = code ? label.replace(new RegExp('\\s*' + code + '\\s*$'), '').trim() : label;
+        disp.innerHTML = `${code ? `<span class="code-chip">${escapeHtml(code)}</span>` : ''}${escapeHtml(cleanText || label)}`;
+      } else {
+        disp.classList.add('placeholder');
+        disp.textContent = 'Select budget category...';
+      }
+    }
+
+    function renderActiveReviewItem() {
+      const d = getCurrentItem();
+      if (!d) return;
+      renderBatchBar();
+
+      $('rev-title').textContent = `Receipt #${d.expenseNumber || '—'}`;
+      $('rev-stage-badge').textContent = d.stage || 'NeedsUserReview';
+
+      const order = ['NeedsUserReview', 'NeedsFinanceReview', 'ReadyForPayment', 'Complete'];
+      const curIdx = order.findIndex(s => s.toLowerCase() === String(d.stage || '').toLowerCase());
+      document.querySelectorAll('#rev-stepper .step-node').forEach((node, idx) => {
+        node.classList.remove('done', 'active');
+        if (curIdx > idx) node.classList.add('done');
+        else if (curIdx === idx) node.classList.add('active');
+      });
+
+      renderPreviewSection(d);
+
+      const ed = state.editsByToken[d.token] || {};
+      $('r-date').value = ed.receiptDate !== undefined ? ed.receiptDate : (d.receiptDate || '');
+      $('r-amount').value = ed.amount !== undefined ? ed.amount : (d.amount ? Number(d.amount).toFixed(2) : '');
+      $('r-vendor').value = ed.vendor !== undefined ? ed.vendor : (d.vendor || '');
+      $('r-requester').value = ed.requester !== undefined ? ed.requester : (d.requester || '');
+      $('r-payable').value = ed.payableTo !== undefined ? ed.payableTo : (d.payableTo || '');
+      $('r-zelle').value = ed.newZelleInfo !== undefined ? ed.newZelleInfo : '';
+      $('r-note').value = ed.userNote !== undefined ? ed.userNote : '';
+      setSelectedBudget(
+        ed.budgetCode !== undefined ? ed.budgetCode : (d.budgetCode || ''),
+        ed.budgetLabel !== undefined ? ed.budgetLabel : (d.budgetCategory || '')
+      );
+
+      const maskBox = $('r-zelle-mask-note');
+      if (d.hasZelleOnFile) {
+        maskBox.className = 'banner banner-ok';
+        maskBox.innerHTML = `<strong>&#10003; Zelle on file (${escapeHtml(d.maskedZelle || 'saved')})</strong>`;
+      } else {
+        maskBox.className = 'banner banner-warn';
+        maskBox.innerHTML = '<strong>No Zelle info on file yet</strong> — please enter your Zelle phone/email below.';
+      }
+
+      const editable = Boolean(d.canEdit);
+      ['r-date', 'r-amount', 'r-vendor', 'r-requester', 'r-payable', 'r-zelle', 'r-note'].forEach(id => {
+        $(id).readOnly = !editable;
+      });
+      $('btn-rev-pick-budget').disabled = !editable;
+      $('r-zelle').classList.toggle('hidden', !editable);
+      $('r-note-wrap').classList.toggle('hidden', !editable);
+      $('rev-actions').classList.toggle('hidden', !editable);
+
+      const remainingEditable = state.reviewItems.filter(it => it.canEdit);
+      const hasMoreAfterThis = remainingEditable.some(it => it.token !== d.token);
+      $('btn-rev-confirm').innerHTML = hasMoreAfterThis
+        ? '&#10003; Looks Good — Send &amp; Next &rsaquo;'
+        : '&#10003; Looks Good — Send to Finance';
+
+      const btnAll = $('btn-rev-confirm-all');
+      if (editable && remainingEditable.length >= 2) {
+        btnAll.classList.remove('hidden');
+        btnAll.innerHTML = `&#10003;&#10003; Confirm All Remaining (${remainingEditable.length})`;
+      } else {
+        btnAll.classList.add('hidden');
+      }
+
+      $('rev-back-dir-wrap').classList.toggle('hidden', remainingEditable.length > 0);
+
+      const lockBanner = $('rev-locked-banner');
+      if (!editable) {
+        lockBanner.classList.remove('hidden');
+        lockBanner.innerHTML = `<div><strong>Confirmed &amp; submitted!</strong> This receipt is currently in <code>${escapeHtml(d.stage)}</code>. You'll receive an email automatically when payment is sent.</div>`;
+      } else {
+        lockBanner.classList.add('hidden');
+      }
+    }
+
+    function setReviewButtonsBusy(busy, confirmLabel) {
+      $('btn-rev-confirm').disabled = busy;
+      $('btn-rev-confirm-all').disabled = busy;
+      $('btn-rev-draft').disabled = busy;
+      if (busy && confirmLabel) $('btn-rev-confirm').innerHTML = `<div class="spinner"></div> ${confirmLabel}`;
+    }
+
+    async function submitReviewDecision(action) {
+      const cur = getCurrentItem();
+      if (!cur) return;
+      captureCurrentFormEdits();
+      showGlobalError('');
+
+      const payload = getEffectivePayloadForItem(cur);
+      if (!payload.vendor) return showGlobalError('Vendor name is required.');
+      if (isNaN(payload.amount) || payload.amount <= 0) return showGlobalError('Amount must be greater than $0.00.');
+
+      setReviewButtonsBusy(true, action === 'confirm' ? 'Sending to Finance...' : 'Saving...');
+      try {
+        const res = await apiPost(Object.assign({}, payload, {
+          action: action === 'draft' ? 'save_draft' : 'confirm'
+        }));
+        setReviewButtonsBusy(false);
+
+        if (!res || !res.ok) {
+          showGlobalError((res && res.error) || 'Could not update receipt.');
+          if (res && res.alreadySubmitted) {
+            cur.stage = res.stage || 'NeedsFinanceReview';
+            cur.canEdit = false;
+            renderActiveReviewItem();
+          }
+          return;
+        }
+        cur.receiptDate = payload.receiptDate;
+        cur.amount = payload.amount;
+        cur.vendor = payload.vendor;
+        cur.budgetCode = payload.budgetCode;
+        cur.budgetCategory = payload.budgetLabel;
+        cur.requester = payload.requester;
+        cur.payableTo = payload.payableTo;
+        if (payload.newZelleInfo) cur.hasZelleOnFile = true;
+        delete state.editsByToken[cur.token];
+
+        if (res.savedDraft) {
+          renderActiveReviewItem();
+          const b = $('rev-locked-banner');
+          b.className = 'banner banner-ok';
+          b.innerHTML = '<strong>Saved!</strong> Your edits were saved. Tap "Looks Good" when ready.';
+          b.classList.remove('hidden');
+        } else {
+          cur.stage = res.stage || 'NeedsFinanceReview';
+          cur.canEdit = false;
+          const nextPendingIdx = state.reviewItems.findIndex((it, idx) => idx > state.curIdx && it.canEdit);
+          const fallbackPendingIdx = nextPendingIdx !== -1
+            ? nextPendingIdx
+            : state.reviewItems.findIndex(it => it.canEdit);
+          if (fallbackPendingIdx !== -1) {
+            state.curIdx = fallbackPendingIdx;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          renderActiveReviewItem();
+          prefetchAdjacentPreview();
+        }
+      } catch (err) {
+        setReviewButtonsBusy(false);
+        renderActiveReviewItem();
+        showGlobalError(err.message || 'Could not save changes.');
+      }
+    }
+
+    async function submitConfirmAllRemaining() {
+      captureCurrentFormEdits();
+      showGlobalError('');
+      const pending = state.reviewItems.filter(it => it.canEdit);
+      if (pending.length === 0) return;
+
+      const payloads = [];
+      for (let i = 0; i < pending.length; i++) {
+        const p = getEffectivePayloadForItem(pending[i]);
+        if (!p.vendor || isNaN(p.amount) || p.amount <= 0) {
+          state.curIdx = state.reviewItems.indexOf(pending[i]);
+          renderActiveReviewItem();
+          showGlobalError(`Please enter a valid vendor and amount for Receipt #${pending[i].expenseNumber} before confirming all.`);
+          return;
+        }
+        payloads.push(p);
+      }
+
+      setReviewButtonsBusy(true);
+      $('btn-rev-confirm-all').innerHTML = `<div class="spinner"></div> Confirming ${payloads.length} receipts...`;
+      try {
+        const res = await apiPost({ action: 'confirm_batch', items: payloads });
+        setReviewButtonsBusy(false);
+        if (!res || !res.ok) {
+          renderActiveReviewItem();
+          showGlobalError((res && res.error) || 'Could not confirm batch.');
+          return;
+        }
+        payloads.forEach(p => {
+          const it = state.reviewItems.find(x => x.token === p.token);
+          if (it) {
+            it.receiptDate = p.receiptDate;
+            it.amount = p.amount;
+            it.vendor = p.vendor;
+            it.budgetCode = p.budgetCode;
+            it.budgetCategory = p.budgetLabel;
+            it.requester = p.requester;
+            it.payableTo = p.payableTo;
+            it.stage = 'NeedsFinanceReview';
+            it.canEdit = false;
+            delete state.editsByToken[it.token];
+          }
+        });
+        renderActiveReviewItem();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        setReviewButtonsBusy(false);
+        renderActiveReviewItem();
+        showGlobalError(err.message || 'Could not confirm all receipts.');
+      }
+    }
+
+    // Budget Modal
+    function openBudgetModal() {
+      $('modal-search').value = '';
+      renderBudgetModalList('');
+      $('budget-modal').classList.add('open');
+      setTimeout(() => $('modal-search').focus(), 80);
+    }
+    function closeBudgetModal() { $('budget-modal').classList.remove('open'); }
+    function renderBudgetModalList(query) {
+      const list = $('modal-list');
+      const q = (query || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/) : [];
+      const activeCode = $('r-budget-code').value;
+      const filtered = state.budgetCodes.filter(b => {
+        if (!terms.length) return true;
+        const hay = `${b.code} ${b.canonicalLabel}`.toLowerCase();
+        return terms.every(t => hay.indexOf(t) !== -1);
+      });
+      if (!filtered.length) {
+        list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:14px;">No matching budget code found.</div>';
+        return;
+      }
+      const top = filtered.filter(b => b.isTop30);
+      const other = filtered.filter(b => !b.isTop30);
+      const renderOpt = b => {
+        const clean = b.canonicalLabel.replace(new RegExp('\\s*' + b.code + '\\s*$'), '').trim();
+        const star = b.isTop30 ? '<span class="cat-top-star">Top 30</span>' : '';
+        return `<button type="button" class="cat-item${b.code === activeCode ? ' selected' : ''}" data-code="${escapeHtml(b.code)}" data-label="${escapeHtml(b.canonicalLabel)}"><span class="dir-code">${escapeHtml(b.code)}</span><span>${escapeHtml(clean)}</span>${star}</button>`;
+      };
+      let html = '';
+      if (top.length) html += `<div class="cat-group-hdr">Top 30 Most Used (${top.length})</div>` + top.map(renderOpt).join('');
+      if (other.length) html += `<div class="cat-group-hdr">All Other Categories (${other.length})</div>` + other.map(renderOpt).join('');
+      list.innerHTML = html;
+      list.querySelectorAll('.cat-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setSelectedBudget(btn.dataset.code, btn.dataset.label);
+          closeBudgetModal();
+        });
+      });
+    }
+
+    // Wire events
+    $('dir-search').addEventListener('input', filterDirectory);
+    $('dir-clear').addEventListener('click', () => { $('dir-search').value = ''; filterDirectory(); $('dir-search').focus(); });
+    $('rev-preview-img').addEventListener('click', e => e.target.classList.toggle('zoomed'));
+    $('btn-rev-pick-budget').addEventListener('click', openBudgetModal);
+    $('btn-close-modal').addEventListener('click', closeBudgetModal);
+    $('budget-modal').addEventListener('click', e => { if (e.target === $('budget-modal')) closeBudgetModal(); });
+    $('modal-search').addEventListener('input', e => renderBudgetModalList(e.target.value));
+    $('btn-rev-confirm').addEventListener('click', () => submitReviewDecision('confirm'));
+    $('btn-rev-confirm-all').addEventListener('click', submitConfirmAllRemaining);
+    $('btn-rev-draft').addEventListener('click', () => submitReviewDecision('draft'));
+    $('btn-batch-prev').addEventListener('click', () => switchReviewIndex(state.curIdx - 1));
+    $('btn-batch-next').addEventListener('click', () => switchReviewIndex(state.curIdx + 1));
+    $('btn-back-directory').addEventListener('click', () => openDirectoryMode(false));
+
+    // Boot from URL query params (?review=TOK or ?reviews=TOK1,TOK2 or base directory)
+    (function boot() {
+      const params = new URLSearchParams(window.location.search);
+      const tokens = [];
+      const seen = new Set();
+      const addTok = t => {
+        const clean = String(t || '').trim();
+        if (/^[a-zA-Z0-9_-]{16,80}$/.test(clean) && !seen.has(clean) && tokens.length < 25) {
+          seen.add(clean);
+          tokens.push(clean);
+        }
+      };
+      const multi = params.get('reviews') || '';
+      const single = params.get('review') || '';
+      if (multi) multi.split(',').forEach(addTok);
+      if (single) addTok(single);
+
+      if (tokens.length > 0) {
+        openReviewMode(tokens);
+      } else {
+        openDirectoryMode(params.get('refresh') === '1');
+      }
+    })();
+  </script>
+</body>
+</html>
