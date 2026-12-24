@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
@@ -22,8 +23,14 @@
       --muted: #5f6368;
       --radius: 14px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
@@ -32,6 +39,7 @@
       font-size: 16px;
       line-height: 1.45;
     }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -39,8 +47,9 @@
       background: var(--primary);
       color: #fff;
       padding: 14px 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
+
     .topbar-inner {
       max-width: 680px;
       margin: 0 auto;
@@ -49,30 +58,44 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .topbar h1 { margin: 0; font-size: 18px; font-weight: 700; }
-    .topbar .sub { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .topbar .sub {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
     .lock-badge {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
     }
+
     .container {
       max-width: 680px;
       margin: 0 auto;
       padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
+
     .card-title {
       font-size: 15px;
       font-weight: 700;
@@ -82,6 +105,7 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .howto-box {
       background: #f8fbff;
       border-left: 4px solid var(--primary);
@@ -107,13 +131,24 @@
       appearance: none;
       -webkit-appearance: none;
     }
+
     input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(26,115,232,0.16);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
     }
-    input[readonly] { background: #f8fafc; color: #4b5563; }
 
-    .search-row { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+    input[readonly] {
+      background: #f8fafc;
+      color: #4b5563;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
     .clear-btn {
       padding: 11px 14px;
       border-radius: 10px;
@@ -126,7 +161,10 @@
     }
 
     /* Directory Rows */
-    .dir-section { margin-top: 20px; }
+    .dir-section {
+      margin-top: 20px;
+    }
+
     .dir-sec-head {
       display: flex;
       align-items: flex-end;
@@ -136,8 +174,18 @@
       border-bottom: 2px solid var(--primary);
       margin-bottom: 8px;
     }
-    .dir-sec-title { font-size: 16px; font-weight: 700; color: #111827; }
-    .dir-sec-sub { font-size: 12px; color: var(--muted); }
+
+    .dir-sec-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .dir-sec-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .dir-row {
       display: flex;
       align-items: center;
@@ -147,7 +195,11 @@
       text-decoration: none;
       color: var(--text);
     }
-    .dir-row:nth-child(even) { background: #f9fafb; }
+
+    .dir-row:nth-child(even) {
+      background: #f9fafb;
+    }
+
     .dir-code {
       background: #eef3fd;
       color: var(--primary-dark);
@@ -158,7 +210,15 @@
       border-radius: 6px;
       flex-shrink: 0;
     }
-    .dir-label { flex: 1; font-size: 14px; color: #1f2937; text-decoration: none; line-height: 1.35; }
+
+    .dir-label {
+      flex: 1;
+      font-size: 14px;
+      color: #1f2937;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
     .drop-pill {
       display: inline-block;
       color: #fff;
@@ -172,13 +232,41 @@
     }
 
     /* Review Mode */
-    .field { margin-bottom: 14px; }
-    .field:last-child { margin-bottom: 0; }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 5px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
+    .field {
+      margin-bottom: 14px;
+    }
 
-    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
     .step-node {
       text-align: center;
       font-size: 11px;
@@ -188,13 +276,44 @@
       color: #64748b;
       font-weight: 600;
     }
-    .step-node.done { background: var(--success-bg); color: var(--success); }
-    .step-node.active { background: #dbeafe; color: var(--primary-dark); border: 1.5px solid var(--primary); }
 
-    .preview-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #0f172a; }
-    .preview-img { display: block; width: 100%; max-height: 320px; object-fit: contain; cursor: zoom-in; }
-    .preview-img.zoomed { max-height: none; cursor: zoom-out; }
-    .pdf-box { padding: 22px 14px; text-align: center; color: #f8fafc; font-size: 14px; }
+    .step-node.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .step-node.active {
+      background: #dbeafe;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .preview-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .preview-img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+
+    .preview-img.zoomed {
+      max-height: none;
+      cursor: zoom-out;
+    }
+
+    .pdf-box {
+      padding: 22px 14px;
+      text-align: center;
+      color: #f8fafc;
+      font-size: 14px;
+    }
 
     .picker-trigger {
       width: 100%;
@@ -212,7 +331,11 @@
       gap: 8px;
       min-height: 48px;
     }
-    .picker-trigger .placeholder { color: #94a3b8; }
+
+    .picker-trigger .placeholder {
+      color: #94a3b8;
+    }
+
     .code-chip {
       background: #e8f0fe;
       color: var(--primary-dark);
@@ -224,11 +347,36 @@
       margin-right: 6px;
     }
 
-    .banner { border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-top: 10px; }
-    .banner-info { background: #eef6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-    .banner-ok { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
-    .banner-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
-    .banner-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .banner {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .banner-info {
+      background: #eef6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .banner-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .banner-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
 
     .btn {
       width: 100%;
@@ -244,28 +392,76 @@
       justify-content: center;
       gap: 8px;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-confirm-all { background: var(--teal); color: #fff; }
-    .btn-secondary { background: #f1f5f9; color: #1f2937; border: 1px solid #cbd5e1; font-weight: 600; }
-    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-confirm-all {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1f2937;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
     .spinner {
       width: 18px;
       height: 18px;
-      border: 2.5px solid rgba(26,115,232,0.25);
+      border: 2.5px solid rgba(26, 115, 232, 0.25);
       border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
       flex-shrink: 0;
     }
-    .btn .spinner { border-color: rgba(255,255,255,0.35); border-top-color: #fff; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn .spinner {
+      border-color: rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* Multi-Receipt Batch Switcher */
-    .batch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .batch-nav { display: flex; gap: 6px; }
+    .batch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .batch-nav {
+      display: flex;
+      gap: 6px;
+    }
+
     .nav-btn {
       padding: 7px 12px;
       border-radius: 8px;
@@ -276,8 +472,20 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .batch-pills { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .batch-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
     .batch-pill {
       flex-shrink: 0;
       padding: 7px 11px;
@@ -290,21 +498,39 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .batch-pill.active { border-color: var(--primary); background: #e8f0fe; color: var(--primary-dark); }
-    .batch-pill.confirmed { border-color: #86efac; background: var(--success-bg); color: var(--success); }
-    .batch-pill.confirmed.active { border-color: var(--success); box-shadow: 0 0 0 2px rgba(19,115,51,0.18); }
+
+    .batch-pill.active {
+      border-color: var(--primary);
+      background: #e8f0fe;
+      color: var(--primary-dark);
+    }
+
+    .batch-pill.confirmed {
+      border-color: #86efac;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .batch-pill.confirmed.active {
+      border-color: var(--success);
+      box-shadow: 0 0 0 2px rgba(19, 115, 51, 0.18);
+    }
 
     /* Budget Search Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15,23,42,0.55);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal-sheet {
       width: 100%;
       max-width: 600px;
@@ -315,16 +541,61 @@
       flex-direction: column;
       overflow: hidden;
     }
+
     @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-      .modal-sheet { border-radius: 16px; height: 78vh; }
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+
+      .modal-sheet {
+        border-radius: 16px;
+        height: 78vh;
+      }
     }
-    .modal-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
-    .modal-head-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .modal-head-top h2 { margin: 0; font-size: 16px; }
-    .close-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .modal-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 10px 24px; }
-    .cat-group-hdr { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding: 10px 8px 4px; }
+
+    .modal-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-head-top h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 10px 24px;
+    }
+
+    .cat-group-hdr {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 8px 4px;
+    }
+
     .cat-item {
       width: 100%;
       text-align: left;
@@ -340,14 +611,188 @@
       font-size: 14px;
       color: var(--text);
     }
-    .cat-item.selected { background: #eef6ff; border-color: #bfdbfe; }
-    .cat-top-star { font-size: 11px; color: #b06000; background: #fef7e0; padding: 2px 6px; border-radius: 999px; font-weight: 700; margin-left: auto; flex-shrink: 0; }
 
-    .hidden { display: none !important; }
-    .footer-note { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 12px; }
-    .footer-note a { color: var(--primary); }
+    .cat-item.selected {
+      background: #eef6ff;
+      border-color: #bfdbfe;
+    }
+
+    .cat-top-star {
+      font-size: 11px;
+      color: #b06000;
+      background: #fef7e0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 12px;
+    }
+
+    .footer-note a {
+      color: var(--primary);
+    }
+
+    /* Itemized Personal-Item Exclusion & Budget Cap */
+    .items-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: -6px 0 10px;
+      line-height: 1.4;
+    }
+
+    .item-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef2f6;
+      background: #fff;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .item-row.excluded {
+      background: #fef2f2;
+    }
+
+    .item-row.excluded .item-name,
+    .item-row.excluded .item-price {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .item-name {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .item-tax-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .items-summary {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .items-summary .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .items-summary .sum-deduct {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .items-summary .sum-total {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--success);
+    }
+
+    .cap-box {
+      background: #f8fbff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .cap-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .cap-row input {
+      flex: 1;
+      padding: 9px 11px;
+      font-size: 15px;
+    }
+
+    .cap-btn {
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: #e8f0fe;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cap-btn.clear {
+      border-color: #cbd5e1;
+      background: #fff;
+      color: #475569;
+    }
+
+    .cap-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
   </style>
 </head>
+
 <body>
   <div class="topbar">
     <div class="topbar-inner">
@@ -369,12 +814,15 @@
           <strong>How to submit a receipt in 3 easy steps:</strong><br>
           1. Search below and tap <strong>Drop</strong> next to the matching budget code.<br>
           2. Upload your receipt photo or PDF into that Google Drive folder.<br>
-          3. Within ~5 minutes, we automatically move your receipt into a <strong>private Finance folder</strong>, read it with AI, and email you — just reply <strong>"Looks good"</strong> or open your private review link to edit.<br>
+          3. Within ~5 minutes, we automatically move your receipt into a <strong>private Finance folder</strong>, read
+          it with AI, and email you — just reply <strong>"Looks good"</strong> or open your private review link to
+          edit.<br>
           <span id="dir-fallback-links" style="font-size:12px;color:var(--muted);"></span>
         </div>
 
         <div class="search-row">
-          <input id="dir-search" type="search" placeholder="Search budget code (e.g. 300302) or ministry..." autocomplete="off">
+          <input id="dir-search" type="search" placeholder="Search budget code (e.g. 300302) or ministry..."
+            autocomplete="off">
           <button id="dir-clear" type="button" class="clear-btn hidden">Clear</button>
         </div>
         <div id="dir-search-status" style="margin-top:6px;font-size:12px;color:var(--muted);"></div>
@@ -385,7 +833,8 @@
         </div>
         <div id="dir-sections"></div>
         <div id="dir-no-results" class="banner banner-warn hidden">
-          No matching budget code found. Try another keyword or email your receipt to <a href="mailto:reimbursements@emmausnj.com">reimbursements@emmausnj.com</a>.
+          No matching budget code found. Try another keyword or email your receipt to <a
+            href="mailto:reimbursements@emmausnj.com">reimbursements@emmausnj.com</a>.
         </div>
         <div id="dir-synced-at" style="margin-top:16px;font-size:11px;color:#94a3b8;text-align:center;"></div>
       </div>
@@ -418,7 +867,8 @@
         <div class="card">
           <div class="card-title">
             <span id="rev-title">Receipt #—</span>
-            <span id="rev-stage-badge" style="font-size:12px;padding:4px 9px;border-radius:999px;background:#e8f0fe;color:var(--primary-dark);font-weight:700;"></span>
+            <span id="rev-stage-badge"
+              style="font-size:12px;padding:4px 9px;border-radius:999px;background:#e8f0fe;color:var(--primary-dark);font-weight:700;"></span>
           </div>
           <div class="stepper" id="rev-stepper">
             <div class="step-node">1. Your Review</div>
@@ -434,7 +884,8 @@
             <span>Your Receipt</span>
             <span style="font-size:12px;color:var(--muted);font-weight:400;">Tap photo to zoom</span>
           </div>
-          <div id="rev-preview-loading" style="display:flex;align-items:center;gap:10px;padding:18px 8px;" class="hidden">
+          <div id="rev-preview-loading" style="display:flex;align-items:center;gap:10px;padding:18px 8px;"
+            class="hidden">
             <div class="spinner"></div>
             <div style="font-size:14px;color:var(--muted);">Loading receipt photo...</div>
           </div>
@@ -443,10 +894,24 @@
             <div id="rev-preview-pdf" class="pdf-box hidden">
               <div style="font-size:28px;">&#128196;</div>
               <div id="rev-pdf-name" style="margin:6px 0 10px;font-weight:600;"></div>
-              <a id="rev-pdf-download" href="#" download style="color:#93c5fd;font-weight:700;text-decoration:underline;">Open / Download PDF</a>
+              <a id="rev-pdf-download" href="#" download
+                style="color:#93c5fd;font-weight:700;text-decoration:underline;">Open / Download PDF</a>
             </div>
           </div>
           <div id="rev-preview-note" class="banner banner-info hidden"></div>
+        </div>
+
+        <div id="rev-items-card" class="card hidden">
+          <div class="card-title">
+            <span>Receipt Items (Remove Personal Purchases)</span>
+            <span id="rev-items-badge" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+          </div>
+          <div class="items-sub">
+            Uncheck any <strong>personal items</strong> you bought on this receipt. Their price and proportional share
+            of sales tax are automatically deducted from the church total below.
+          </div>
+          <div id="rev-items-list" class="item-list"></div>
+          <div id="rev-items-summary" class="items-summary"></div>
         </div>
 
         <div class="card">
@@ -458,9 +923,24 @@
               <input id="r-date" type="date">
             </div>
             <div class="field">
-              <label for="r-amount">Amount ($)</label>
+              <label for="r-amount">Church Total ($)</label>
               <input id="r-amount" type="number" inputmode="decimal" step="0.01" min="0.01">
             </div>
+          </div>
+
+          <div id="r-cap-wrap" class="cap-box">
+            <div class="cap-hint">
+              <strong>Reimbursement budget cap?</strong> You can lower <strong>Church Total ($)</strong> above directly
+              or apply your ministry's reimbursement cap here:
+            </div>
+            <div class="cap-row">
+              <input id="r-budget-cap" type="number" inputmode="decimal" step="0.01" min="0.01"
+                placeholder="Optional cap (e.g. 50.00)">
+              <button id="btn-apply-cap" type="button" class="cap-btn">Apply Cap</button>
+              <button id="btn-clear-cap" type="button" class="cap-btn clear hidden">Clear</button>
+            </div>
+            <div id="r-cap-status" style="font-size:12px;color:var(--success);font-weight:600;margin-top:5px;"
+              class="hidden"></div>
           </div>
 
           <div class="field">
@@ -501,12 +981,15 @@
           </div>
 
           <div id="rev-actions" class="btn-stack">
-            <button id="btn-rev-confirm" type="button" class="btn btn-success">&#10003; Looks Good — Send to Finance</button>
-            <button id="btn-rev-confirm-all" type="button" class="btn btn-confirm-all hidden">&#10003;&#10003; Confirm All Remaining</button>
+            <button id="btn-rev-confirm" type="button" class="btn btn-success">&#10003; Looks Good — Send to
+              Finance</button>
+            <button id="btn-rev-confirm-all" type="button" class="btn btn-confirm-all hidden">&#10003;&#10003; Confirm
+              All Remaining</button>
             <button id="btn-rev-draft" type="button" class="btn btn-secondary">Save Edits (Stay in Review)</button>
           </div>
           <div id="rev-back-dir-wrap" class="btn-stack hidden">
-            <button id="btn-back-directory" type="button" class="btn btn-primary">Drop Another Receipt (Budget Directory)</button>
+            <button id="btn-back-directory" type="button" class="btn btn-primary">Drop Another Receipt (Budget
+              Directory)</button>
           </div>
         </div>
       </div>
@@ -734,9 +1217,228 @@
       }
     }
 
+    function computeAdjustedReceiptTotals(itemsData, excludedSet, budgetCapNum) {
+      const items = (itemsData && Array.isArray(itemsData.items)) ? itemsData.items : [];
+      const origTotal = Number(itemsData && itemsData.origTotal) || 0;
+      const tax = Math.max(0, Number(itemsData && itemsData.tax) || 0);
+      const fees = Math.max(0, Number(itemsData && itemsData.fees) || 0);
+      const round2 = v => Math.round(v * 100) / 100;
+
+      let allItemsSum = 0;
+      let keptItemsSum = 0;
+      let removedItemsSum = 0;
+      let removedCount = 0;
+      let hasTaxableFlags = false;
+      let allTaxableSum = 0;
+      let keptTaxableSum = 0;
+      const removedNames = [];
+
+      items.forEach((it, idx) => {
+        const p = Number(it.price) || 0;
+        allItemsSum += p;
+        const isExcluded = Boolean(excludedSet && excludedSet.has(idx));
+        if (typeof it.taxable === 'boolean') hasTaxableFlags = true;
+        const isTaxable = (it.taxable !== false);
+        if (isTaxable && p > 0) allTaxableSum += p;
+
+        if (isExcluded) {
+          removedItemsSum += p;
+          removedCount++;
+          removedNames.push(`${it.name} ($${p.toFixed(2)})`);
+        } else {
+          keptItemsSum += p;
+          if (isTaxable && p > 0) keptTaxableSum += p;
+        }
+      });
+
+      allItemsSum = round2(allItemsSum);
+      keptItemsSum = round2(keptItemsSum);
+      removedItemsSum = round2(removedItemsSum);
+
+      let remainingTax = tax;
+      let removedTax = 0;
+      let remainingFees = fees;
+      let churchTotalBeforeCap = origTotal;
+
+      if (removedCount === 0) {
+        churchTotalBeforeCap = origTotal > 0 ? origTotal : round2(keptItemsSum + tax + fees);
+      } else if (keptItemsSum <= 0) {
+        remainingTax = 0;
+        removedTax = tax;
+        remainingFees = 0;
+        churchTotalBeforeCap = 0;
+      } else {
+        const useTaxableBasis = hasTaxableFlags && allTaxableSum > 0 && allTaxableSum < allItemsSum;
+        const taxRatio = useTaxableBasis
+          ? Math.max(0, Math.min(1, keptTaxableSum / allTaxableSum))
+          : (allItemsSum > 0 ? Math.max(0, Math.min(1, keptItemsSum / allItemsSum)) : 0);
+        remainingTax = round2(tax * taxRatio);
+        removedTax = round2(Math.max(0, tax - remainingTax));
+        const feeRatio = allItemsSum > 0 ? Math.max(0, Math.min(1, keptItemsSum / allItemsSum)) : 0;
+        remainingFees = round2(fees * feeRatio);
+        const removedFees = round2(Math.max(0, fees - remainingFees));
+        const byDeduction = origTotal > 0
+          ? round2(origTotal - removedItemsSum - removedTax - removedFees)
+          : round2(keptItemsSum + remainingTax + remainingFees);
+        churchTotalBeforeCap = Math.max(0, byDeduction);
+      }
+
+      let finalTotal = churchTotalBeforeCap;
+      let capApplied = false;
+      const cap = Number(budgetCapNum);
+      if (!isNaN(cap) && cap > 0 && cap < churchTotalBeforeCap) {
+        finalTotal = round2(cap);
+        capApplied = true;
+      }
+
+      let adjustmentNote = '';
+      if (removedCount > 0) {
+        const previewList = removedNames.slice(0, 4).join(', ') + (removedNames.length > 4 ? ` +${removedNames.length - 4} more` : '');
+        const taxPart = removedTax > 0 ? ` + $${removedTax.toFixed(2)} tax` : '';
+        adjustmentNote = `Removed ${removedCount} personal item(s): ${previewList}${taxPart}; Church total $${churchTotalBeforeCap.toFixed(2)}`;
+      }
+
+      return {
+        origTotal, allItemsSum, keptItemsSum, removedItemsSum, removedCount, removedNames,
+        tax, remainingTax, removedTax, fees, remainingFees,
+        churchTotalBeforeCap, capApplied, appliedCap: capApplied ? finalTotal : null, finalTotal,
+        adjustmentNote
+      };
+    }
+
+    function getExcludedSetForItem(item) {
+      const ed = state.editsByToken[item.token] || {};
+      if (Array.isArray(ed.excludedItemIndices)) return new Set(ed.excludedItemIndices);
+      const s = new Set();
+      if (item && item.ocrItemsData && Array.isArray(item.ocrItemsData.items)) {
+        item.ocrItemsData.items.forEach((it, idx) => { if (it.excluded) s.add(idx); });
+      }
+      return s;
+    }
+
+    function renderItemsChecklist(d, syncAmountField) {
+      const card = $('rev-items-card');
+      const itemsData = d && d.ocrItemsData;
+      if (!itemsData || !Array.isArray(itemsData.items) || itemsData.items.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      const editable = Boolean(d.canEdit);
+      const exSet = getExcludedSetForItem(d);
+      const ed = state.editsByToken[d.token] || {};
+      const capRaw = ed.budgetCap !== undefined ? ed.budgetCap : (itemsData.budgetCap || '');
+      const calc = computeAdjustedReceiptTotals(itemsData, exSet, capRaw);
+
+      const keptCount = itemsData.items.length - calc.removedCount;
+      $('rev-items-badge').textContent = `${keptCount}/${itemsData.items.length} church`;
+
+      const listEl = $('rev-items-list');
+      listEl.innerHTML = itemsData.items.map((it, idx) => {
+        const excluded = exSet.has(idx);
+        const taxBadge = it.taxable === false
+          ? '<span class="item-tax-badge">No Tax</span>'
+          : (it.taxable === true ? '<span class="item-tax-badge">Taxable</span>' : '');
+        return `
+          <label class="item-row${excluded ? ' excluded' : ''}">
+            <input type="checkbox" data-item-idx="${idx}" ${excluded ? '' : 'checked'} ${editable ? '' : 'disabled'}>
+            <span class="item-name">${escapeHtml(it.name)}</span>
+            ${taxBadge}
+            <span class="item-price">$${Number(it.price || 0).toFixed(2)}</span>
+          </label>`;
+      }).join('');
+
+      if (editable) {
+        listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.dataset.itemIdx);
+            const curEx = getExcludedSetForItem(d);
+            if (cb.checked) curEx.delete(idx);
+            else curEx.add(idx);
+            if (!state.editsByToken[d.token]) state.editsByToken[d.token] = {};
+            state.editsByToken[d.token].excludedItemIndices = Array.from(curEx).sort((a, b) => a - b);
+            renderItemsChecklist(d, true);
+          });
+        });
+      }
+
+      const sumEl = $('rev-items-summary');
+      const rows = [];
+      rows.push(`<div class="sum-row"><span>Original receipt total</span><span>$${calc.origTotal.toFixed(2)}</span></div>`);
+      if (calc.removedCount > 0) {
+        rows.push(`<div class="sum-row sum-deduct"><span>Personal items removed (${calc.removedCount})</span><span>-$${calc.removedItemsSum.toFixed(2)}</span></div>`);
+        if (calc.removedTax > 0) {
+          rows.push(`<div class="sum-row sum-deduct"><span>Proportional tax removed</span><span>-$${calc.removedTax.toFixed(2)}</span></div>`);
+        }
+      }
+      if (calc.tax > 0) {
+        rows.push(`<div class="sum-row"><span>Remaining sales tax (church portion)</span><span>$${calc.remainingTax.toFixed(2)}</span></div>`);
+      }
+      if (calc.capApplied) {
+        rows.push(`<div class="sum-row sum-deduct"><span>Reimbursement budget cap applied</span><span>Capped at $${calc.appliedCap.toFixed(2)}</span></div>`);
+      }
+      rows.push(`<div class="sum-row sum-total"><span>Total for Church to Pay</span><span>$${calc.finalTotal.toFixed(2)}</span></div>`);
+      sumEl.innerHTML = rows.join('');
+
+      if (syncAmountField && editable) {
+        $('r-amount').value = calc.finalTotal.toFixed(2);
+        if (!state.editsByToken[d.token]) state.editsByToken[d.token] = {};
+        state.editsByToken[d.token].amount = calc.finalTotal.toFixed(2);
+        state.editsByToken[d.token].itemAdjustmentNote = calc.adjustmentNote;
+      }
+    }
+
+    function applyBudgetCapFromInput() {
+      const cur = getCurrentItem();
+      if (!cur || !cur.canEdit) return;
+      const raw = ($('r-budget-cap').value || '').trim();
+      const cap = Number(raw);
+      if (isNaN(cap) || cap <= 0) {
+        showGlobalError('Enter a valid positive budget cap amount (e.g. 50.00).');
+        return;
+      }
+      showGlobalError('');
+      if (!state.editsByToken[cur.token]) state.editsByToken[cur.token] = {};
+      state.editsByToken[cur.token].budgetCap = cap;
+
+      const curAmt = Number($('r-amount').value || cur.amount || 0);
+      if (cur.ocrItemsData && Array.isArray(cur.ocrItemsData.items) && cur.ocrItemsData.items.length > 0) {
+        renderItemsChecklist(cur, true);
+      } else if (cap < curAmt || curAmt <= 0) {
+        $('r-amount').value = cap.toFixed(2);
+        state.editsByToken[cur.token].amount = cap.toFixed(2);
+      }
+      $('btn-clear-cap').classList.remove('hidden');
+      const st = $('r-cap-status');
+      st.textContent = `Budget cap applied: $${cap.toFixed(2)} (church pays up to cap)`;
+      st.classList.remove('hidden');
+    }
+
+    function clearBudgetCapInput() {
+      const cur = getCurrentItem();
+      if (!cur || !cur.canEdit) return;
+      $('r-budget-cap').value = '';
+      $('btn-clear-cap').classList.add('hidden');
+      $('r-cap-status').classList.add('hidden');
+      if (!state.editsByToken[cur.token]) state.editsByToken[cur.token] = {};
+      state.editsByToken[cur.token].budgetCap = '';
+      if (cur.ocrItemsData && Array.isArray(cur.ocrItemsData.items) && cur.ocrItemsData.items.length > 0) {
+        renderItemsChecklist(cur, true);
+      } else {
+        $('r-amount').value = cur.amount ? Number(cur.amount).toFixed(2) : '';
+        state.editsByToken[cur.token].amount = $('r-amount').value;
+      }
+    }
+
     function captureCurrentFormEdits() {
       const cur = getCurrentItem();
       if (!cur || !cur.canEdit) return;
+      const prev = state.editsByToken[cur.token] || {};
+      const exSet = getExcludedSetForItem(cur);
+      const capRaw = ($('r-budget-cap').value || '').trim();
+      const calc = (cur.ocrItemsData && cur.ocrItemsData.items)
+        ? computeAdjustedReceiptTotals(cur.ocrItemsData, exSet, capRaw)
+        : null;
       state.editsByToken[cur.token] = {
         receiptDate: ($('r-date').value || '').trim(),
         amount: $('r-amount').value,
@@ -746,12 +1448,19 @@
         requester: ($('r-requester').value || '').trim(),
         payableTo: ($('r-payable').value || '').trim(),
         newZelleInfo: ($('r-zelle').value || '').trim(),
-        userNote: ($('r-note').value || '').trim()
+        userNote: ($('r-note').value || '').trim(),
+        excludedItemIndices: Array.from(exSet).sort((a, b) => a - b),
+        budgetCap: capRaw !== '' ? Number(capRaw) : (prev.budgetCap || ''),
+        itemAdjustmentNote: calc ? calc.adjustmentNote : (prev.itemAdjustmentNote || '')
       };
     }
 
     function getEffectivePayloadForItem(item) {
       const ed = state.editsByToken[item.token] || {};
+      const exSet = getExcludedSetForItem(item);
+      const calc = (item.ocrItemsData && item.ocrItemsData.items)
+        ? computeAdjustedReceiptTotals(item.ocrItemsData, exSet, ed.budgetCap)
+        : null;
       return {
         token: item.token,
         receiptDate: ed.receiptDate !== undefined ? ed.receiptDate : (item.receiptDate || ''),
@@ -762,7 +1471,10 @@
         requester: ed.requester !== undefined ? ed.requester : (item.requester || ''),
         payableTo: ed.payableTo !== undefined ? ed.payableTo : (item.payableTo || ''),
         newZelleInfo: ed.newZelleInfo !== undefined ? ed.newZelleInfo : '',
-        userNote: ed.userNote !== undefined ? ed.userNote : ''
+        userNote: ed.userNote !== undefined ? ed.userNote : '',
+        excludedItemIndices: Array.from(exSet).sort((a, b) => a - b),
+        budgetCap: (ed.budgetCap !== undefined && ed.budgetCap !== '') ? Number(ed.budgetCap) : '',
+        itemAdjustmentNote: ed.itemAdjustmentNote !== undefined ? ed.itemAdjustmentNote : (calc ? calc.adjustmentNote : '')
       };
     }
 
@@ -912,8 +1624,19 @@
       });
 
       renderPreviewSection(d);
+      renderItemsChecklist(d, false);
 
       const ed = state.editsByToken[d.token] || {};
+      const savedCap = ed.budgetCap !== undefined ? ed.budgetCap : ((d.ocrItemsData && d.ocrItemsData.budgetCap) || '');
+      $('r-budget-cap').value = savedCap !== '' ? Number(savedCap).toFixed(2) : '';
+      $('btn-clear-cap').classList.toggle('hidden', savedCap === '');
+      const capSt = $('r-cap-status');
+      if (savedCap !== '') {
+        capSt.textContent = `Budget cap applied: $${Number(savedCap).toFixed(2)} (church pays up to cap)`;
+        capSt.classList.remove('hidden');
+      } else {
+        capSt.classList.add('hidden');
+      }
       $('r-date').value = ed.receiptDate !== undefined ? ed.receiptDate : (d.receiptDate || '');
       $('r-amount').value = ed.amount !== undefined ? ed.amount : (d.amount ? Number(d.amount).toFixed(2) : '');
       $('r-vendor').value = ed.vendor !== undefined ? ed.vendor : (d.vendor || '');
@@ -936,10 +1659,13 @@
       }
 
       const editable = Boolean(d.canEdit);
-      ['r-date', 'r-amount', 'r-vendor', 'r-requester', 'r-payable', 'r-zelle', 'r-note'].forEach(id => {
+      ['r-date', 'r-amount', 'r-vendor', 'r-requester', 'r-payable', 'r-zelle', 'r-note', 'r-budget-cap'].forEach(id => {
         $(id).readOnly = !editable;
       });
       $('btn-rev-pick-budget').disabled = !editable;
+      $('btn-apply-cap').disabled = !editable;
+      $('btn-clear-cap').disabled = !editable;
+      $('r-cap-wrap').classList.toggle('hidden', !editable && $('r-budget-cap').value === '');
       $('r-zelle').classList.toggle('hidden', !editable);
       $('r-note-wrap').classList.toggle('hidden', !editable);
       $('rev-actions').classList.toggle('hidden', !editable);
@@ -1143,6 +1869,8 @@
     $('btn-rev-confirm').addEventListener('click', () => submitReviewDecision('confirm'));
     $('btn-rev-confirm-all').addEventListener('click', submitConfirmAllRemaining);
     $('btn-rev-draft').addEventListener('click', () => submitReviewDecision('draft'));
+    $('btn-apply-cap').addEventListener('click', applyBudgetCapFromInput);
+    $('btn-clear-cap').addEventListener('click', clearBudgetCapInput);
     $('btn-batch-prev').addEventListener('click', () => switchReviewIndex(state.curIdx - 1));
     $('btn-batch-next').addEventListener('click', () => switchReviewIndex(state.curIdx + 1));
     $('btn-back-directory').addEventListener('click', () => openDirectoryMode(false));
@@ -1172,4 +1900,5 @@
     })();
   </script>
 </body>
+
 </html>
